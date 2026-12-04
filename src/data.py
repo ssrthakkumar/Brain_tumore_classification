@@ -49,7 +49,7 @@ def _dhash(path: str) -> int:
 _POP = np.array([bin(i).count("1") for i in range(256)], dtype=np.uint8)
 
 
-def group_near_duplicates(df: pd.DataFrame, max_hamming: int = 6) -> np.ndarray:
+def group_near_duplicates(df: pd.DataFrame, max_hamming: int = 2) -> np.ndarray:
     """Union-find over perceptual-hash neighbours -> group id per image."""
     h = np.array([_dhash(p) for p in df.path], dtype=np.uint64)
     n = len(h)
