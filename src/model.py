@@ -19,8 +19,8 @@ def get_preprocess(name: str):
 
 def build_model(name: str, weights="imagenet", dropout: float = 0.4) -> keras.Model:
     ctor, _ = _BACKBONES[name]
-    backbone = ctor(include_top=False, weights=weights, input_shape=(IMG_SIZE, IMG_SIZE, 3))
-    backbone._name = "backbone"
+    backbone = ctor(include_top=False, weights=weights, input_shape=(IMG_SIZE, IMG_SIZE, 3), name="backbone")
+    # backbone._name = "backbone"
     backbone.trainable = False
     inp = keras.Input((IMG_SIZE, IMG_SIZE, 3))
     x = backbone(inp, training=False)
